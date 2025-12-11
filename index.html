@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web App Pulsanti</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 25px;
+            margin: 10px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn1 { background-color: #007bff; color: white; }
+        .btn2 { background-color: #28a745; color: white; }
+    </style>
+</head>
+<body>
+
+    <button class="btn1" onclick="action1()">Cancello</button>
+    <button class="btn2" onclick="action2()">Portone</button>
+
+    <script>
+        function action1() {
+            fetch("http://192.168.1.207/relay/1?turn=on")
+                .then(r => alert("Azione 1 inviata!"));
+        }
+
+        function action2() {
+            fetch("http://192.168.1.207/relay/1?turn=off")
+                .then(r => alert("Azione 2 inviata!"));
+        }
+    </script>
+
+</body>
+</html>
